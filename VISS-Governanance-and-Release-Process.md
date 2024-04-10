@@ -30,10 +30,23 @@ git push upstream 2.X
 - Download `viss-pdfs.zip` form latest build (tag)
 - Unzip
 - Do "Create new release"
-- Use name `VISSS <version>` like `VISS 2.0rc0` or `VISS 2.0` (No third digit unless needed, i.e. 2.0, 2.0.1 usw.)
+- Use name `VISSS <version>` like `VISS v2.0rc0` or `vVISS 2.0` (No third digit unless needed, i.e. 2.0, 2.0.1 usw.)
 - Generate release notes
 - Upload artifacts
 - Mark as pre-release (remove first after approval at meeting)
+
+## Creating final release
+
+```
+# Starting from last commit
+git tag v2.0
+git push upstream v2.0
+# Make sure to move the maintenance branch to point to last commit
+# Possibly like below
+git checkout 2.X
+git reset --hard main
+git push -f upstream 2.X
+```
 
 
 
